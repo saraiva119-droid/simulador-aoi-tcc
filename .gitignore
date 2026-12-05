@@ -1,0 +1,5 @@
+# Saidas locais do MATLAB
+results/
+*.asv
+*.mat
+__pycache__/

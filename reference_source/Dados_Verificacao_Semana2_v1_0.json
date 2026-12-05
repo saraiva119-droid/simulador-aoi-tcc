@@ -1,0 +1,5987 @@
+{
+  "metadata": {
+    "versao": "1.0",
+    "data": "2026-09-27",
+    "unidade_tempos": "I; valores decimais escritos como strings para evitar ambiguidade de representação.",
+    "base": "Projeto_Pesquisa_TCC_AoI_Terceira_Revisao.docx e Especificacao_TCC_AoI_v1_1.docx; as regras de eventos e capacidade usadas nos casos foram preservadas da versão 1.0.",
+    "cronograma_confirmado": "Semana 2: calcular V1, V2 e traços manuais; confrontar modelos próximos. Entrega: casos de verificação e estrutura da revisão.",
+    "ordem_eventos": [
+      "fimP",
+      "fimA",
+      "fimB",
+      "geracao",
+      "oppA",
+      "oppB"
+    ],
+    "mensagens": "m_n é gerada em n I; os identificadores e timestamps não são reiniciados nas etapas.",
+    "metodo": "Tempos, escolhas de mensagens e mudanças de estado definidos por cálculo manual. Script apenas transcreve as mudanças declaradas e confere aritmética/balanços; não implementa um calendário de simulação.",
+    "limite": "Casos de referência para futura verificação; não são evidência de execução MATLAB nem de desempenho de sistemas reais.",
+    "sensibilidade_aprovada": "Grade original mantida. Futuramente executar p±10δ sem cruzamento com perturbações de fase. Guardar M−,M0,M+, diferenças unilaterais e desvio central auxiliar; flag principal max(|M−−M0|,|M+−M0|)>0,05 I na média, e flag separado para mudança do ganho. Não denominar singularidade. Limiar da perturbação φB permanece 0,01 I. Total previsto 554+2K, sendo K apenas os empates fimP/oppB da grade original; K=10 prevê 574 execuções, sem contar verificações.",
+    "arquivo_humano": "Caderno_Semana2_Verificacao_e_Revisao.docx"
+  },
+  "V1": {
+    "id": "V1",
+    "natureza": "Derivação analítica, independente do simulador.",
+    "parametros": {
+      "I": "1.000",
+      "TA_I": "1.000",
+      "TB_I": "1.000",
+      "p_I": "0.100",
+      "tauA_I": "0.100",
+      "tauB_I": "0.100",
+      "phiA_I": "0.000",
+      "phiB_I": "0.000",
+      "politicas": [
+        "FIFO",
+        "SUB"
+      ]
+    },
+    "tempos_por_mensagem": {
+      "geracao": "n I",
+      "inicio_A": "n I",
+      "fim_A_inicio_P": "(n + 0,1) I",
+      "fim_P": "(n + 0,2) I",
+      "inicio_B": "(n + 1) I",
+      "entrega_consumidor": "d_n = (n + 1,1) I, n ≥ 0"
+    },
+    "por_que_sem_descarte": "A inicia cada geração em oportunidade coincidente. P conclui antes da geração seguinte. B inicia cada mensagem antes que a próxima conclusão de P precise ocupar a espera. Nenhuma espera recebe duas mensagens sem liberação.",
+    "atraso_decomposto_I": {
+      "transmissao_A": "0.100",
+      "espera_P": "0.000",
+      "processamento": "0.100",
+      "espera_B": "0.800",
+      "transmissao_B": "0.100",
+      "total_D": "1.100"
+    },
+    "periodo_efetivo_entre_entregas_I": "1.000",
+    "derivacao": {
+      "idade_no_ciclo": "D + s, 0 ≤ s < I",
+      "area_ciclo": "D I + I²/2",
+      "media": "D + I/2",
+      "pico_anterior_entrega": "D + I",
+      "excedencia": "E(L)=1 se L≤D; E(L)=(D+I−L)/I se D<L<D+I; E(L)=0 se L≥D+I."
+    },
+    "janela": {
+      "t0_I": "1000.000",
+      "t1_I": "11000.000",
+      "W_I": "10000.000",
+      "intervalo_picos_contagens": "(t0,t1]",
+      "indices_mensagem": {
+        "primeira_na_janela": 999,
+        "ultima_na_janela": 10998,
+        "ultima_antes_t0": 998
+      },
+      "primeira_entrega_na_janela_I": "1000.100",
+      "ultima_entrega_na_janela_I": "10999.100",
+      "entregas_renovacoes": 10000
+    },
+    "integracao_fronteiras": {
+      "primeiro_segmento": {
+        "inicio_I": "1000.000",
+        "fim_I": "1000.100",
+        "idade_inicial_I": "2.000",
+        "duracao_I": "0.100",
+        "area_I2": "0.205"
+      },
+      "segmentos_completos": {
+        "quantidade": 9999,
+        "duracao_individual_I": "1.000",
+        "area_individual_I2": "1.600"
+      },
+      "ultimo_segmento": {
+        "inicio_I": "10999.100",
+        "fim_I": "11000.000",
+        "idade_inicial_I": "1.100",
+        "duracao_I": "0.900",
+        "area_I2": "1.395"
+      },
+      "area_total_I2": "16000.000"
+    },
+    "excedencia_conferencia": {
+      "L_I": "2.000",
+      "duracao_primeiro_segmento_I": "0.100",
+      "duracao_por_segmento_completo_I": "0.100",
+      "numero_segmentos_completos": 9999,
+      "duracao_ultimo_segmento_I": "0.000",
+      "duracao_total_I": "1000.000"
+    },
+    "resultados_esperados": {
+      "idade_media_I": "1.600",
+      "idade_media_pico_I": "2.100",
+      "supremo_idade_I": "2.100",
+      "L_I": "2.000",
+      "E_L": "0.100",
+      "descartes_A": 0,
+      "descartes_P": 0,
+      "descartes_B": 0,
+      "ganho_entre_politicas": "0 nas três métricas"
+    },
+    "cuidado": "O período usado em D + I/2 é o intervalo entre atualizações entregues. Em V2 ele continua sendo I, embora B tenha oportunidades a cada 0,5 I."
+  },
+  "V2": {
+    "id": "V2",
+    "natureza": "Derivação analítica, independente do simulador.",
+    "parametros": {
+      "I": "1.000",
+      "TA_I": "0.500",
+      "TB_I": "0.500",
+      "p_I": "0.100",
+      "tauA_I": "0.100",
+      "tauB_I": "0.100",
+      "phiA_I": "0.000",
+      "phiB_I": "0.000",
+      "politicas": [
+        "FIFO",
+        "SUB"
+      ]
+    },
+    "tempos_por_mensagem": {
+      "geracao": "n I",
+      "inicio_A": "n I",
+      "fim_A_inicio_P": "(n + 0,1) I",
+      "fim_P": "(n + 0,2) I",
+      "inicio_B": "(n + 0,5) I",
+      "entrega_consumidor": "d_n = (n + 0,6) I, n ≥ 0"
+    },
+    "por_que_sem_descarte": "A inicia cada geração em oportunidade coincidente. P conclui antes da geração seguinte. B inicia cada mensagem antes que a próxima conclusão de P precise ocupar a espera. Nenhuma espera recebe duas mensagens sem liberação.",
+    "atraso_decomposto_I": {
+      "transmissao_A": "0.100",
+      "espera_P": "0.000",
+      "processamento": "0.100",
+      "espera_B": "0.300",
+      "transmissao_B": "0.100",
+      "total_D": "0.600"
+    },
+    "periodo_efetivo_entre_entregas_I": "1.000",
+    "derivacao": {
+      "idade_no_ciclo": "D + s, 0 ≤ s < I",
+      "area_ciclo": "D I + I²/2",
+      "media": "D + I/2",
+      "pico_anterior_entrega": "D + I",
+      "excedencia": "E(L)=1 se L≤D; E(L)=(D+I−L)/I se D<L<D+I; E(L)=0 se L≥D+I."
+    },
+    "janela": {
+      "t0_I": "1000.000",
+      "t1_I": "11000.000",
+      "W_I": "10000.000",
+      "intervalo_picos_contagens": "(t0,t1]",
+      "indices_mensagem": {
+        "primeira_na_janela": 1000,
+        "ultima_na_janela": 10999,
+        "ultima_antes_t0": 999
+      },
+      "primeira_entrega_na_janela_I": "1000.600",
+      "ultima_entrega_na_janela_I": "10999.600",
+      "entregas_renovacoes": 10000
+    },
+    "integracao_fronteiras": {
+      "primeiro_segmento": {
+        "inicio_I": "1000.000",
+        "fim_I": "1000.600",
+        "idade_inicial_I": "1.000",
+        "duracao_I": "0.600",
+        "area_I2": "0.780"
+      },
+      "segmentos_completos": {
+        "quantidade": 9999,
+        "duracao_individual_I": "1.000",
+        "area_individual_I2": "1.100"
+      },
+      "ultimo_segmento": {
+        "inicio_I": "10999.600",
+        "fim_I": "11000.000",
+        "idade_inicial_I": "0.600",
+        "duracao_I": "0.400",
+        "area_I2": "0.320"
+      },
+      "area_total_I2": "11000.000"
+    },
+    "excedencia_conferencia": {
+      "L_I": "1.000",
+      "duracao_primeiro_segmento_I": "0.600",
+      "duracao_por_segmento_completo_I": "0.600",
+      "numero_segmentos_completos": 9999,
+      "duracao_ultimo_segmento_I": "0.000",
+      "duracao_total_I": "6000.000"
+    },
+    "resultados_esperados": {
+      "idade_media_I": "1.100",
+      "idade_media_pico_I": "1.600",
+      "supremo_idade_I": "1.600",
+      "L_I": "1.000",
+      "E_L": "0.600",
+      "descartes_A": 0,
+      "descartes_P": 0,
+      "descartes_B": 0,
+      "ganho_entre_politicas": "0 nas três métricas"
+    },
+    "cuidado": "O período usado em D + I/2 é o intervalo entre atualizações entregues. Em V2 ele continua sendo I, embora B tenha oportunidades a cada 0,5 I."
+  },
+  "C1": {
+    "id": "C1",
+    "parametros": {
+      "I": "1.000",
+      "TA_I": "1.250",
+      "TB_I": "1.000",
+      "p_I": "2.200",
+      "tauA_I": "0.100",
+      "tauB_I": "0.100",
+      "phiA_I": "0.000",
+      "phiB_I": "0.500"
+    },
+    "intervalo": "0 a 7 I, estendido até 7,6 I para mostrar a primeira diferença na recepção.",
+    "eventos": [
+      {
+        "t_I": "0.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m0; término em 0,100 I.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m0; término em 0,100 I.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A libera m0; P inicia m0, término em 2,300 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A libera m0; P inicia m0, término em 2,300 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m1 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m1 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.250",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m1; término em 1,350 I.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m1; término em 1,350 I.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.350",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A libera m1; m1 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A libera m1; m1 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m2 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m2 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.300",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de B; P inicia m1, término em 4,500 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m0",
+              "P_espera": "m1",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de B; P inicia m1, término em 4,500 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.500",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "A inicia m2; término em 2,600 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "A inicia m2; término em 2,600 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "B inicia m0; término em 2,600 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "B inicia m0; término em 2,600 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.600",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A libera m2; m2 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A libera m2; m2 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.600",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "B entrega m0; primeira informação, sem pico anterior definido.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "entrega": {
+              "mensagem": "m0",
+              "geracao_I": "0.000",
+              "idade_anterior_I": null,
+              "idade_posterior_I": "2.600",
+              "renovacao": true,
+              "pico_definido": false
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "B entrega m0; primeira informação, sem pico anterior definido.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "entrega": {
+              "mensagem": "m0",
+              "geracao_I": "0.000",
+              "idade_anterior_I": null,
+              "idade_posterior_I": "2.600",
+              "renovacao": true,
+              "pico_definido": false
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.750",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m3; término em 3,850 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m3; término em 3,850 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.850",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "P cheio: descarta m3 e conserva m2 em espera.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "P cheio: descarta m2 e coloca m3 em espera; m1 continua em serviço.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m4 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m4 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m1",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.500",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m1 ocupa a espera de B; P inicia a mensagem que já aguardava, término em 6,700 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m1",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m1 ocupa a espera de B; P inicia a mensagem que já aguardava, término em 6,700 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B inicia m1 no mesmo horário do término de P; término em 4,600 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B inicia m1 no mesmo horário do término de P; término em 4,600 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.600",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "B entrega m1.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "entrega": {
+              "mensagem": "m1",
+              "geracao_I": "1.000",
+              "idade_anterior_I": "4.600",
+              "idade_posterior_I": "3.600",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "B entrega m1.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "entrega": {
+              "mensagem": "m1",
+              "geracao_I": "1.000",
+              "idade_anterior_I": "4.600",
+              "idade_posterior_I": "3.600",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Espera de A contém m4: a nova mensagem m5 é descartada.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Espera de A contém m4: a nova mensagem m5 é descartada.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m4; término em 5,100 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m4; término em 5,100 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A libera m4; m4 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A libera m4; m4 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m6 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m6 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.250",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m6; término em 6,350 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m6; término em 6,350 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.350",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "P cheio: descarta m6 e conserva m4 em espera.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "P cheio: descarta m4 e coloca m6 em espera; m3 continua em serviço.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Oportunidade não utilizada: P ainda está em serviço até 6,700 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Oportunidade não utilizada: P ainda está em serviço até 6,700 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.700",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "P encaminha a mensagem concluída e inicia a espera, término seguinte em 8,900 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "P encaminha a mensagem concluída e inicia a espera, término seguinte em 8,900 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "7.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "m7 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m7",
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "m7 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m7",
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "7.500",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m7",
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m7; término em 7,600 I.",
+            "depois": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m7",
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m7; término em 7,600 I.",
+            "depois": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "7.500",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "B inicia a mensagem em espera; término em 7,600 I.",
+            "depois": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "B inicia a mensagem em espera; término em 7,600 I.",
+            "depois": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "7.600",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A libera m7; m7 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m7",
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m7",
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": null,
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A libera m7; m7 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": "m7",
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "7.600",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m7",
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Primeira entrega com gerações diferentes entre políticas.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m7",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "entrega": {
+              "mensagem": "m2",
+              "geracao_I": "2.000",
+              "idade_anterior_I": "6.600",
+              "idade_posterior_I": "5.600",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": "m7",
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "Primeira entrega com gerações diferentes entre políticas.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m6",
+              "P_espera": "m7",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "3.000"
+            },
+            "entrega": {
+              "mensagem": "m3",
+              "geracao_I": "3.000",
+              "idade_anterior_I": "6.600",
+              "idade_posterior_I": "4.600",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          }
+        }
+      }
+    ],
+    "entregas": [
+      {
+        "d_I": "2.600",
+        "FIFO": "m0",
+        "SUB": "m0",
+        "idade_FIFO_I": "2.600",
+        "idade_SUB_I": "2.600",
+        "pico_FIFO_I": null,
+        "pico_SUB_I": null
+      },
+      {
+        "d_I": "4.600",
+        "FIFO": "m1",
+        "SUB": "m1",
+        "idade_FIFO_I": "3.600",
+        "idade_SUB_I": "3.600",
+        "pico_FIFO_I": "4.600",
+        "pico_SUB_I": "4.600"
+      },
+      {
+        "d_I": "7.600",
+        "FIFO": "m2",
+        "SUB": "m3",
+        "idade_FIFO_I": "5.600",
+        "idade_SUB_I": "4.600",
+        "pico_FIFO_I": "6.600",
+        "pico_SUB_I": "6.600"
+      }
+    ],
+    "marcos": [
+      "3,850 I: m3 substitui m2 somente em SUB.",
+      "4,500 I: fimP precede oppB; B livre e espera vazia permitem envio imediato de m1.",
+      "5,000 I: geração de m5 ocorre antes de oppA; m4 já ocupa a espera, portanto m5 é descartada.",
+      "6,700 I: P termina; a oportunidade 6,500 I já passou.",
+      "7,600 I: primeira diferença de AoI após entrega é 1 I, mas os picos anteriores são iguais, pois ambos ainda se referem a m1."
+    ],
+    "balancos_apos_7_6_I": {
+      "FIFO": {
+        "A": {
+          "chegadas": 8,
+          "conclusoes": 7,
+          "descartes": 1,
+          "servico": 0,
+          "espera": 0
+        },
+        "P": {
+          "chegadas": 7,
+          "conclusoes": 3,
+          "descartes": 2,
+          "servico": 1,
+          "espera": 1
+        },
+        "B": {
+          "chegadas": 3,
+          "conclusoes": 3,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 0
+        }
+      },
+      "SUB": {
+        "A": {
+          "chegadas": 8,
+          "conclusoes": 7,
+          "descartes": 1,
+          "servico": 0,
+          "espera": 0
+        },
+        "P": {
+          "chegadas": 7,
+          "conclusoes": 3,
+          "descartes": 2,
+          "servico": 1,
+          "espera": 1
+        },
+        "B": {
+          "chegadas": 3,
+          "conclusoes": 3,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 0
+        }
+      }
+    },
+    "fase_menos_delta": {
+      "delta_I": "0.001",
+      "nova_phiB_I": "0.499",
+      "tabela": [
+        {
+          "mensagem": "m0",
+          "fimP_I": "2.300",
+          "inicioB_original_I": "2.500",
+          "entrega_original_I": "2.600",
+          "inicioB_menos_I": "2.499",
+          "entrega_menos_I": "2.599"
+        },
+        {
+          "mensagem": "m1",
+          "fimP_I": "4.500",
+          "inicioB_original_I": "4.500",
+          "entrega_original_I": "4.600",
+          "inicioB_menos_I": "5.499",
+          "entrega_menos_I": "5.599"
+        },
+        {
+          "mensagem": "m2 em FIFO; m3 em SUB",
+          "fimP_I": "6.700",
+          "inicioB_original_I": "7.500",
+          "entrega_original_I": "7.600",
+          "inicioB_menos_I": "7.499",
+          "entrega_menos_I": "7.599"
+        }
+      ],
+      "explicacao": "A oportunidade 4,499 I encontra B sem mensagem; m1 só entra na espera em 4,500 I. A próxima oportunidade é 5,499 I e a entrega ocorre 0,1 I depois. Para m1, o atraso aumenta 0,999 I: 5,599−4,600. Sua idade pós-entrega é 4,599 I. P e A não dependem de B, logo seus tempos permanecem iguais.",
+      "nota_mais_delta": "Com φB=0,501 I, a mensagem m1 encontra oportunidade em 4,501 I e chega em 4,601 I, diferença de apenas +0,001 I para essa entrega. O traço local não determina, sozinho, a variação da média na janela longa."
+    }
+  },
+  "C2": {
+    "id": "C2",
+    "parametros": {
+      "I": "1.000",
+      "TA_I": "0.750",
+      "TB_I": "1.000",
+      "p_I": "1.500",
+      "tauA_I": "0.100",
+      "tauB_I": "0.100",
+      "phiA_I": "0.000",
+      "phiB_I": "0.000"
+    },
+    "intervalo": "0 a 6,1 I",
+    "eventos": [
+      {
+        "t_I": "0.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m0; término em 0,100 I.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m0; término em 0,100 I.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "P inicia m0; término em 1,600 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "P inicia m0; término em 1,600 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.750",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m1 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m1 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.500",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m1; término em 1,600 I.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m1; término em 1,600 I.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.600",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de B; P fica livre.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de B; P fica livre.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.600",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "P já está livre: inicia m1, término em 3,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "P já está livre: inicia m1, término em 3,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "m2 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "m2 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "B inicia m0; término em 2,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "B inicia m0; término em 2,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.100",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "B entrega m0; primeira informação.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "entrega": {
+              "mensagem": "m0",
+              "geracao_I": "0.000",
+              "idade_anterior_I": null,
+              "idade_posterior_I": "2.100",
+              "renovacao": true,
+              "pico_definido": false
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "B entrega m0; primeira informação.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "entrega": {
+              "mensagem": "m0",
+              "geracao_I": "0.000",
+              "idade_anterior_I": null,
+              "idade_posterior_I": "2.100",
+              "renovacao": true,
+              "pico_definido": false
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.250",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m2; término em 2,350 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m2; término em 2,350 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.350",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m2 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m2 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m3; término em 3,100 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m3; término em 3,100 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.100",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m1 ocupa a espera de B; P retira m2 da espera e inicia seu serviço, término em 4,600 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m1 ocupa a espera de B; P retira m2 da espera e inicia seu serviço, término em 4,600 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m3 chega depois da liberação da espera: ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m3 chega depois da liberação da espera: ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.750",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m4 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m4 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B inicia m1; término em 4,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B inicia m1; término em 4,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.100",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "B entrega m1.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "entrega": {
+              "mensagem": "m1",
+              "geracao_I": "1.000",
+              "idade_anterior_I": "4.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "B entrega m1.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "entrega": {
+              "mensagem": "m1",
+              "geracao_I": "1.000",
+              "idade_anterior_I": "4.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.500",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m4; término em 4,600 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m4; término em 4,600 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.600",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m2 ocupa a espera de B; P inicia m3, término em 6,100 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m2 ocupa a espera de B; P inicia m3, término em 6,100 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.600",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "m4 ocupa a espera liberada de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "m4 ocupa a espera liberada de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "m5 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "m5 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "B inicia m2; término em 5,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": "m2",
+              "u_I": "1.000"
+            },
+            "acao": "B inicia m2; término em 5,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.100",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "B entrega m2.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "entrega": {
+              "mensagem": "m2",
+              "geracao_I": "2.000",
+              "idade_anterior_I": "4.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": "m2",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "B entrega m2.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "entrega": {
+              "mensagem": "m2",
+              "geracao_I": "2.000",
+              "idade_anterior_I": "4.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.250",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "A inicia m5; término em 5,350 I.",
+            "depois": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "A inicia m5; término em 5,350 I.",
+            "depois": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.350",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "Espera de P cheia: descarta m5; conserva m4.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "Espera de P cheia: descarta m4; conserva m5.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "m6 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "m6 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "A inicia m6; término em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "A inicia m6; término em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "Oportunidade não utilizada: P somente termina em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "Oportunidade não utilizada: P somente termina em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.100",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "m3 ocupa a espera de B; P inicia a mensagem que já aguardava, término em 7,600 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "2.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "2.000"
+            },
+            "acao": "m3 ocupa a espera de B; P inicia a mensagem que já aguardava, término em 7,600 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "2.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "2.000"
+            },
+            "acao": "m6 ocupa a espera liberada de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "2.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "2.000"
+            },
+            "acao": "m6 ocupa a espera liberada de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "2.000"
+            }
+          }
+        }
+      }
+    ],
+    "empates_A_P_I": [
+      "1.600",
+      "3.100",
+      "4.600",
+      "6.100"
+    ],
+    "explicacao": "Em 3,100 I, antes do grupo, P serve m1 e espera m2, enquanto A termina m3. FimP primeiro conclui m1 e inicia m2; só depois fimA põe m3 na espera livre. Em 4,600 I repete-se o mecanismo com m2/m3/m4. Em 5,350 I ocorre disputa de espera: FIFO descarta m5 e SUB descarta m4. No empate de 6,100 I, P inicia respectivamente m4/m5 antes que m6 ocupe a espera.",
+    "contrafactual_local_mesmo_estado_3_1_I": {
+      "natureza": "Comparação conceitual de uma outra ordem, fora da convenção oficial; não é mudança da execução principal.",
+      "ordem_alternativa": "fimA antes de fimP",
+      "FIFO": "fimA encontra P ocupado e espera m2 cheia: descarta m3; fimP conclui m1 e inicia m2, deixando espera vazia.",
+      "SUB": "fimA troca m2 por m3; fimP conclui m1 e inicia m3, deixando espera vazia.",
+      "conclusao": "Duas ordens definem modelos diferentes. A diferença evidencia sensibilidade à convenção, não erro de arredondamento ou falha automática da implementação."
+    },
+    "balancos_apos_6_1_I": {
+      "FIFO": {
+        "A": {
+          "chegadas": 7,
+          "conclusoes": 7,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 0
+        },
+        "P": {
+          "chegadas": 7,
+          "conclusoes": 4,
+          "descartes": 1,
+          "servico": 1,
+          "espera": 1
+        },
+        "B": {
+          "chegadas": 4,
+          "conclusoes": 3,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 1
+        }
+      },
+      "SUB": {
+        "A": {
+          "chegadas": 7,
+          "conclusoes": 7,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 0
+        },
+        "P": {
+          "chegadas": 7,
+          "conclusoes": 4,
+          "descartes": 1,
+          "servico": 1,
+          "espera": 1
+        },
+        "B": {
+          "chegadas": 4,
+          "conclusoes": 3,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 1
+        }
+      }
+    }
+  },
+  "C3": {
+    "id": "C3",
+    "parametros": {
+      "I": "1.000",
+      "TA_I": "0.750",
+      "TB_I": "2.000",
+      "p_I": "1.100",
+      "tauA_I": "0.100",
+      "tauB_I": "0.100",
+      "phiA_I": "0.000",
+      "phiB_I": "0.000"
+    },
+    "intervalo": "0 a 6,1 I",
+    "eventos": [
+      {
+        "t_I": "0.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m0; término em 0,100 I.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m0",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "A inicia m0; término em 0,100 I.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de B vazia.",
+            "depois": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "P inicia m0; término em 1,200 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m0",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "P inicia m0; término em 1,200 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "0.750",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m1 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m1 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.200",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de B; P fica livre.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": "m0",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "m0 ocupa a espera de B; P fica livre.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.500",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "A inicia m1; término em 1,600 I.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m1",
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "A inicia m1; término em 1,600 I.",
+            "depois": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "1.600",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "P inicia m1; término em 2,700 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m1",
+              "A_espera": null,
+              "P_servico": null,
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "P inicia m1; término em 2,700 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "m2 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "m2 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "B inicia m0; término em 2,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m0",
+              "u_I": null
+            },
+            "acao": "B inicia m0; término em 2,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.100",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "B entrega m0; primeira informação.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "entrega": {
+              "mensagem": "m0",
+              "geracao_I": "0.000",
+              "idade_anterior_I": null,
+              "idade_posterior_I": "2.100",
+              "renovacao": true,
+              "pico_definido": false
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": "m0",
+              "B_espera": null,
+              "u_I": null
+            },
+            "acao": "B entrega m0; primeira informação.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "entrega": {
+              "mensagem": "m0",
+              "geracao_I": "0.000",
+              "idade_anterior_I": null,
+              "idade_posterior_I": "2.100",
+              "renovacao": true,
+              "pico_definido": false
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.250",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m2; término em 2,350 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m2",
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m2; término em 2,350 I.",
+            "depois": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.350",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m2 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m2",
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m2 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "2.700",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m1 ocupa a espera de B; P inicia m2, término em 3,800 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m1",
+              "P_espera": "m2",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "m1 ocupa a espera de B; P inicia m2, término em 3,800 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m3; término em 3,100 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m3",
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "A inicia m3; término em 3,100 I.",
+            "depois": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m3",
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m3 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.750",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "Oportunidade não utilizada: espera de A vazia.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "3.800",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B espera m1: descarta m2. P inicia m3, término em 4,900 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m2",
+              "P_espera": "m3",
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B espera m1: descarta m2. P inicia m3, término em 4,900 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m4 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "m4 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B inicia m1; término em 4,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m1",
+              "u_I": "0.000"
+            },
+            "acao": "B inicia m1; término em 4,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.100",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "B entrega m1.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "entrega": {
+              "mensagem": "m1",
+              "geracao_I": "1.000",
+              "idade_anterior_I": "4.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": "m1",
+              "B_espera": null,
+              "u_I": "0.000"
+            },
+            "acao": "B entrega m1.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "entrega": {
+              "mensagem": "m1",
+              "geracao_I": "1.000",
+              "idade_anterior_I": "4.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.500",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m4; término em 4,600 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m4",
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m4; término em 4,600 I.",
+            "depois": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.600",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m4 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m4",
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m4 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "4.900",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m3 ocupa a espera de B; P inicia m4, término em 6,000 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m3",
+              "P_espera": "m4",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m3 ocupa a espera de B; P inicia m4, término em 6,000 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "m5 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "m5 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.250",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m5; término em 5,350 I.",
+            "depois": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m5",
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m5; término em 5,350 I.",
+            "depois": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "5.350",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "m5 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m5",
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "m5 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "fimP",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "B espera m3: descarta m4 antes da oportunidade. P inicia m5, término em 7,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m4",
+              "P_espera": "m5",
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "B espera m3: descarta m4 antes da oportunidade. P inicia m5, término em 7,100 I.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "geracao",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "m6 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "m6 ocupa a espera de A.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "oppA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m6; término em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": "m6",
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "A inicia m6; término em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.000",
+        "evento": "oppB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "B envia a mensagem antiga m3, que ocupava a espera; término em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": null,
+              "B_espera": "m3",
+              "u_I": "1.000"
+            },
+            "acao": "B envia a mensagem antiga m3, que ocupava a espera; término em 6,100 I.",
+            "depois": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.100",
+        "evento": "fimA",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m6 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": "m6",
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": "m6",
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": null,
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "m6 ocupa a espera de P.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": "m6",
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            }
+          }
+        }
+      },
+      {
+        "t_I": "6.100",
+        "evento": "fimB",
+        "politicas": {
+          "FIFO": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": "m6",
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "B entrega m3. m4 já foi descartada.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "3.000"
+            },
+            "entrega": {
+              "mensagem": "m3",
+              "geracao_I": "3.000",
+              "idade_anterior_I": "5.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          },
+          "SUB": {
+            "antes": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": "m6",
+              "B_servico": "m3",
+              "B_espera": null,
+              "u_I": "1.000"
+            },
+            "acao": "B entrega m3. m4 já foi descartada.",
+            "depois": {
+              "A_servico": null,
+              "A_espera": null,
+              "P_servico": "m5",
+              "P_espera": "m6",
+              "B_servico": null,
+              "B_espera": null,
+              "u_I": "3.000"
+            },
+            "entrega": {
+              "mensagem": "m3",
+              "geracao_I": "3.000",
+              "idade_anterior_I": "5.100",
+              "idade_posterior_I": "3.100",
+              "renovacao": true,
+              "pico_definido": true
+            }
+          }
+        }
+      }
+    ],
+    "explicacao": "Em 6,000 I a espera de B já contém m3. FimP(m4) ocorre antes de oppB e, pela admissão com espera cheia, m4 é descartada. A oportunidade subsequente no mesmo horário envia m3. O fato de fimP preceder oppB não garante que a mensagem recém-concluída seja transmitida: a ocupação prévia é decisiva.",
+    "descartes_em_B": [
+      {
+        "t_I": "3.800",
+        "mensagem_descartada": "m2",
+        "mensagem_preservada": "m1"
+      },
+      {
+        "t_I": "6.000",
+        "mensagem_descartada": "m4",
+        "mensagem_preservada": "m3"
+      }
+    ],
+    "balancos_apos_6_1_I": {
+      "FIFO": {
+        "A": {
+          "chegadas": 7,
+          "conclusoes": 7,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 0
+        },
+        "P": {
+          "chegadas": 7,
+          "conclusoes": 5,
+          "descartes": 0,
+          "servico": 1,
+          "espera": 1
+        },
+        "B": {
+          "chegadas": 5,
+          "conclusoes": 3,
+          "descartes": 2,
+          "servico": 0,
+          "espera": 0
+        }
+      },
+      "SUB": {
+        "A": {
+          "chegadas": 7,
+          "conclusoes": 7,
+          "descartes": 0,
+          "servico": 0,
+          "espera": 0
+        },
+        "P": {
+          "chegadas": 7,
+          "conclusoes": 5,
+          "descartes": 0,
+          "servico": 1,
+          "espera": 1
+        },
+        "B": {
+          "chegadas": 5,
+          "conclusoes": 3,
+          "descartes": 2,
+          "servico": 0,
+          "espera": 0
+        }
+      }
+    }
+  },
+  "V6": {
+    "id": "V6",
+    "natureza": "Teste isolado da rotina de métricas com registros sintéticos de entrega; não é alegado que estes registros provenham dos parâmetros de C1, C2 ou C3.",
+    "janela": {
+      "t0_I": "3.000",
+      "t1_I": "6.000",
+      "W_I": "3.000"
+    },
+    "entregas": [
+      {
+        "d_I": "1.000",
+        "g_FIFO_I": "0.000",
+        "g_SUB_I": "0.000",
+        "funcao": "Informação anterior à janela."
+      },
+      {
+        "d_I": "3.000",
+        "g_FIFO_I": "1.000",
+        "g_SUB_I": "2.000",
+        "funcao": "Entrega em t0 define a idade à direita; seu pico não entra na média."
+      },
+      {
+        "d_I": "5.000",
+        "g_FIFO_I": "4.000",
+        "g_SUB_I": "4.000",
+        "funcao": "Renovação interior; pico incluído."
+      },
+      {
+        "d_I": "6.000",
+        "g_FIFO_I": "5.000",
+        "g_SUB_I": "5.000",
+        "funcao": "Entrega em t1: pico incluído; nenhuma área posterior."
+      }
+    ],
+    "segmentos": [
+      {
+        "intervalo": "[3,5)",
+        "h_I": "2.000",
+        "FIFO": {
+          "a_I": "2.000",
+          "idade_final_esquerda_I": "4.000",
+          "area_I2": "6.000",
+          "duracao_acima_L2_I": "2.000"
+        },
+        "SUB": {
+          "a_I": "1.000",
+          "idade_final_esquerda_I": "3.000",
+          "area_I2": "4.000",
+          "duracao_acima_L2_I": "1.000"
+        },
+        "G_I": "1.000"
+      },
+      {
+        "intervalo": "[5,6)",
+        "h_I": "1.000",
+        "FIFO": {
+          "a_I": "1.000",
+          "idade_final_esquerda_I": "2.000",
+          "area_I2": "1.500",
+          "duracao_acima_L2_I": "0.000"
+        },
+        "SUB": {
+          "a_I": "1.000",
+          "idade_final_esquerda_I": "2.000",
+          "area_I2": "1.500",
+          "duracao_acima_L2_I": "0.000"
+        },
+        "G_I": "0.000"
+      }
+    ],
+    "picos": [
+      {
+        "d_I": "3.000",
+        "FIFO_I": "3.000",
+        "SUB_I": "3.000",
+        "incluido": false
+      },
+      {
+        "d_I": "5.000",
+        "FIFO_I": "4.000",
+        "SUB_I": "3.000",
+        "incluido": true,
+        "ganho_I": "1.000"
+      },
+      {
+        "d_I": "6.000",
+        "FIFO_I": "2.000",
+        "SUB_I": "2.000",
+        "incluido": true,
+        "ganho_I": "0.000"
+      }
+    ],
+    "resultados": {
+      "FIFO": {
+        "area_I2": "7.500",
+        "media_I": "5/2 = 2,5",
+        "media_pico_I": "3",
+        "E_2": "2/3",
+        "E_3": "1/3",
+        "supremo_I": "4.000",
+        "entregas_janela": 2
+      },
+      "SUB": {
+        "area_I2": "5.500",
+        "media_I": "11/6 ≈ 1,833333333",
+        "media_pico_I": "5/2 = 2,5",
+        "E_2": "1/3",
+        "E_3": "0",
+        "supremo_I": "3.000",
+        "entregas_janela": 2
+      },
+      "ambas": {
+        "E_0": "1",
+        "E_1": "1",
+        "E_4": "0",
+        "idade_pos_entrega_t1_I": "1.000"
+      },
+      "ganhos": {
+        "media_I": "2/3",
+        "media_pico_I": "1/2",
+        "E_2": "1/3"
+      }
+    },
+    "conferencias": [
+      "Ganho médio = (1×2 + 0×1)/3 = 2/3 I. O ganho definido pela entrega em t0 precisa ser carregado para dentro da janela.",
+      "Os picos em 5 e 6 usam respectivamente os ganhos das entregas anteriores em 3 e 5: média (1+0)/2 = 1/2 I.",
+      "O máximo contínuo inclui o limite à esquerda em 5. Igualdade Δ=L em instantes isolados não acrescenta duração à excedência estrita.",
+      "Contagens da janela incluem entregas em 5 e 6, mas não em 3."
+    ],
+    "variante_sem_evento_final": {
+      "t1_I": "6.500",
+      "W_I": "3.500",
+      "segmento_adicional": "[6,6,5): idade 1 a 1,5; área 0,625 I² nas duas políticas; duração acima de L=2 igual a zero.",
+      "FIFO": {
+        "area_I2": "8.125",
+        "media_I": "65/28 ≈ 2,321428571",
+        "E_2": "4/7"
+      },
+      "SUB": {
+        "area_I2": "6.125",
+        "media_I": "7/4 = 1,75",
+        "E_2": "2/7"
+      },
+      "picos": "Continuam somente os de 5 e 6; médias de pico permanecem 3 I e 2,5 I.",
+      "ganho_media_I": "4/7"
+    }
+  },
+  "conferencia_aritmetica": {
+    "status": "Aprovada",
+    "escopo": "Somas das áreas e durações em V1/V2; somas dos atrasos; ordem dos eventos dos traços; ausência de duplicação de mensagem entre posições após cada evento; balanços finais declarados; diferenças de idade nas entregas; frações de V6.",
+    "limite": "Não substitui revisão manual nem testes do simulador futuro."
+  }
+}

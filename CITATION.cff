@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Se usar este código, cite o TCC indicado em preferred-citation."
+title: "Simulador de idade da informação em uma cadeia de enlaces heterogêneos"
+version: "semana4-1.0"
+date-released: "2026-09-28"
+license: MIT
+type: software
+authors:
+  - family-names: "Saraiva"
+    given-names: "João Augusto Guimarães"
+keywords:
+  - idade da informação
+  - age of information
+  - interoperabilidade
+  - simulação de eventos discretos
+  - MATLAB
+preferred-citation:
+  type: thesis
+  title: "Interoperabilidade entre sistemas de armas em operações conjuntas: avaliação da atualidade da informação em uma cadeia de enlaces heterogêneos"
+  authors:
+    - family-names: "Saraiva"
+      given-names: "João Augusto Guimarães"
+  year: 2026
+  thesis-type: "Trabalho de Conclusão de Curso (Curso de Aperfeiçoamento Avançado em Sistema de Armas)"
+  institution:
+    name: "Centro de Instrução Almirante Alexandrino, Marinha do Brasil"
+    city: "Rio de Janeiro"
