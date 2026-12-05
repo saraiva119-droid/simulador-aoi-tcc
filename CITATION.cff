@@ -1,7 +1,7 @@
 cff-version: 1.2.0
 message: "Se usar este código, cite o TCC indicado em preferred-citation."
 title: "Simulador de idade da informação em uma cadeia de enlaces heterogêneos"
-version: "semana4-1.0"
+version: "1.0"
 date-released: "2026-09-28"
 license: MIT
 type: software

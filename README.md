@@ -2,7 +2,7 @@
 
 Código do simulador usado no Trabalho de Conclusão de Curso **"Interoperabilidade entre sistemas de armas em operações conjuntas: avaliação da atualidade da informação em uma cadeia de enlaces heterogêneos"**, apresentado ao Centro de Instrução Almirante Alexandrino (CIAA), Marinha do Brasil, no Curso de Aperfeiçoamento Avançado em Sistema de Armas (2026).
 
-Versão do código: **semana4-1.0** (congelada em 28/09/2026). É a versão que gerou todos os resultados do TCC.
+Versão do código: **1.0**, congelada em 28/09/2026. É a versão que gerou todos os resultados do TCC. Internamente, o código e os arquivos de resultados registram essa versão com o identificador `semana4-1.0` (função `aoi_version.m` e coluna `code_version` dos CSVs); o identificador foi mantido porque faz parte das fontes conferidas pelos hashes.
 
 ## O que o simulador faz
 

@@ -55,7 +55,7 @@ def conferir_fontes() -> bool:
     agregado = hashlib.sha256(concat.encode("ascii")).hexdigest()
     print(f"Fontes: {len(paths)} arquivos; agregado {agregado}")
     if agregado != AGREGADO_ESPERADO:
-        print("Agregado diferente do registrado no congelamento semana4-1.0.")
+        print("Agregado diferente do registrado no congelamento da versão 1.0.")
         ok = False
     return ok
 
